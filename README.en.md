@@ -43,15 +43,16 @@ After a style change, run:
 npm run build:css
 npm run check
 npm test
+npm run build:site
 ```
 
 `index.html` embeds generated Tailwind CSS. `tailwind.config.cjs` defines utility colors. The second style block in the HTML defines page components. Rebuild embedded CSS after changing utilities or colors.
 
-Playwright runs Chromium interaction tests. It writes screenshots to `artifacts/`, failure reports to `playwright-report/`, and traces to `test-results/`. Git ignores these outputs.
+Playwright runs Chromium interaction tests, writing screenshots to `artifacts/` and an HTML report to `playwright-report/` on every run, while writing failure screenshots and traces to `test-results/` only on failure. Locally generated `.cache/` and `site/` directories are also ignored by `.gitignore` and excluded from Git.
 
 ## Checks and deployment
 
-GitHub Actions runs static checks, CSS reproducibility checks, and Playwright tests for pull requests and main-branch pushes.
+GitHub Actions runs the `check` job on pull requests, pushes to `main`, and manual `workflow_dispatch` triggers. It executes `npm ci --ignore-scripts`, `npm audit --audit-level=high`, `npm run check`, an embedded CSS reproducibility check (`npm run build:css` followed by `git diff --exit-code -- index.html`), Playwright browser tests, and `npm run build:site` packaging verification, then uploads a `browser-evidence` artifact (containing `artifacts/`, `playwright-report/`, and `test-results/`) with a 7-day retention period under `if: always()`.
 
 After main passes the checks, the workflow deploys `index.html` to GitHub Pages. The deployment directory contains only the page, license, third-party notices, and `.nojekyll`. It excludes source DOCX files, temporary images, test dependencies, and Git metadata.
 

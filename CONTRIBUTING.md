@@ -36,6 +36,7 @@ npx playwright install chromium
 npm run build:css
 npm run check
 npm test
+npm run build:site
 git diff --check
 ```
 

@@ -43,15 +43,16 @@ npm run serve
 npm run build:css
 npm run check
 npm test
+npm run build:site
 ```
 
 `index.html` 内嵌生成后的 Tailwind 样式。`tailwind.config.cjs` 定义工具类的配色。HTML 中的第二个样式块定义页面组件。修改工具类或配色后，必须重新生成内嵌样式。
 
-Playwright 使用 Chromium 执行交互测试，并将截图写入 `artifacts/`。失败报告写入 `playwright-report/`，执行轨迹写入 `test-results/`。这些文件不进入 Git。
+Playwright 使用 Chromium 执行交互测试，每次运行都会将截图写入 `artifacts/`、将 HTML 报告写入 `playwright-report/`，仅在失败时将失败截图和执行轨迹写入 `test-results/`。此外，本地构建生成的 `.cache/` 和 `site/` 目录同样由 `.gitignore` 忽略，不进入 Git。
 
 ## 检测与发布
 
-GitHub Actions 在拉取请求和 main 分支提交时执行静态检查、样式重建检查和 Playwright 测试。
+GitHub Actions 支持在拉取请求、main 分支推送以及手动触发（`workflow_dispatch`）时运行 `check` 任务，依次执行 `npm ci --ignore-scripts`、`npm audit --audit-level=high`、`npm run check`、内嵌样式可复现性检查（`npm run build:css` 后确认 `index.html` 无变更）、Playwright 浏览器测试与 `npm run build:site` 打包校验，并通过 `if: always()` 上传保留 7 天的 `browser-evidence` 制品（包含 `artifacts/`、`playwright-report/` 和 `test-results/`）。
 
 main 分支检测通过后，工作流通过 GitHub Pages 发布 `index.html`。发布目录只包含页面、许可证、第三方说明和 `.nojekyll`。原始 DOCX、临时图片、测试依赖和 Git 元数据不会发布。
 
