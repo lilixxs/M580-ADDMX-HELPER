@@ -179,6 +179,17 @@ test('local server exposes public files but blocks source documents and Git meta
   }
 });
 
+test('schematic renders a single top-layer slot label per slot for all rack states', async ({ page }) => {
+  await expect(page.locator('#genSchematicContent svg .svg-lbl-box')).toHaveCount(16);
+  await page.selectOption('#interfaceLoc', 'rack_eth');
+  await page.selectOption('#rackPos', 'local_ext');
+  await expect(page.locator('#genSchematicContent svg .svg-lbl-box')).toHaveCount(16);
+  await page.selectOption('#interfaceLoc', 'rio_serial');
+  await expect(page.locator('#genSchematicContent svg .svg-lbl-box')).toHaveCount(24);
+  await page.selectOption('#rackPos', 'remote_ext');
+  await expect(page.locator('#genSchematicContent svg .svg-lbl-box')).toHaveCount(24);
+});
+
 for (const width of [1440, 1024, 820]) {
   test(`layout and screenshots at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 1000 });
