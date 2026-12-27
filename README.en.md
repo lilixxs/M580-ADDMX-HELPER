@@ -45,7 +45,7 @@ npm run check
 npm test
 ```
 
-`index.html` embeds generated Tailwind CSS. `tailwind.config.cjs` defines utility colors. The second style block in the HTML defines page components. Rebuild embedded CSS after changing utilities or colors.
+`index.html` embeds generated Tailwind CSS. The `@theme` block in `scripts/build-css.mjs` defines utility colors. The second style block in the HTML defines page components. Rebuild embedded CSS after changing utilities or colors.
 
 Playwright runs Chromium interaction tests. It writes screenshots to `artifacts/`, failure reports to `playwright-report/`, and traces to `test-results/`. Git ignores these outputs.
 

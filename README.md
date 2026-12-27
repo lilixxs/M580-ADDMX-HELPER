@@ -45,7 +45,7 @@ npm run check
 npm test
 ```
 
-`index.html` 内嵌生成后的 Tailwind 样式。`tailwind.config.cjs` 定义工具类的配色。HTML 中的第二个样式块定义页面组件。修改工具类或配色后，必须重新生成内嵌样式。
+`index.html` 内嵌生成后的 Tailwind 样式。`scripts/build-css.mjs` 中的 `@theme` 配置定义工具类的配色。HTML 中的第二个样式块定义页面组件。修改工具类或配色后，必须重新生成内嵌样式。
 
 Playwright 使用 Chromium 执行交互测试，并将截图写入 `artifacts/`。失败报告写入 `playwright-report/`，执行轨迹写入 `test-results/`。这些文件不进入 Git。
 
