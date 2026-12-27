@@ -949,25 +949,16 @@ SOFTWARE.
       --bg-surface: #FFFFFF;
       --bg-subtle: #F3F1EA;
       --bg-input: #FCFBF9;
-      --bg-hover: #F7F5EE;
       --border-soft: #E5E2D8;
       --border-strong: #CFCAC0;
       --accent-clay: #D97757;
       --accent-clay-dark: #BE5B3B;
-      --accent-clay-tint: #FDF3EF;
       --accent-focus-ring: rgba(217, 119, 87, 0.18);
       --text-primary: #141413;
       --text-secondary: #5C5A54;
       --text-muted: #8C887E;
-      --success-text: #28663B;
-      --success-bg: #EBF5EE;
-      --success-border: #C0E0C8;
       --error-text: #B83525;
-      --error-bg: #FDECE9;
-      --error-border: #F3C2BA;
       --warn-text: #9E4B24;
-      --warn-bg: #FDF2EB;
-      --warn-border: #F2CFC0;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
       --font-mono: "JetBrains Mono", "SF Mono", "Fira Code", "Cascadia Code", "Consolas", monospace;
       --link-blue: #0284c7;
@@ -1004,7 +995,7 @@ SOFTWARE.
     .program-params p { white-space: normal; }
     #fbGraphic { padding: 20px 0; }
     #fbGraphic > div { width: max-content; margin-inline: auto; }
-    table { word-break: normal !important; overflow-wrap: anywhere; }
+    table { table-layout: fixed; word-break: normal !important; overflow-wrap: anywhere; }
     th, td { padding: 13px 16px !important; vertical-align: top; }
     thead { font-size: 12px; }
     #genSchematicContent svg, #parseSchematicContent svg { display: block; width: 100%; height: auto; padding: 8px; }
@@ -1024,15 +1015,12 @@ SOFTWARE.
     .plc-block { border: 2px solid #1c1917; position: relative; background: #ffffff; }
     .plc-pin-in::before { content: ''; position: absolute; left: -18px; top: 50%; width: 14px; height: 2px; background: #44403c; }
     .plc-pin-out::after { content: ''; position: absolute; right: -18px; top: 50%; width: 14px; height: 2px; background: #0284c7; }
-    table { table-layout: fixed; word-break: break-all; }
     select option:disabled { color: #9ca3af; background-color: #f5f5f4; font-style: italic; }
     /* SVG 矢量图专用样式 */
     .svg-box { fill: none; stroke: #1c1917; stroke-width: 1.5; }
-    .svg-port { fill: #1c1917; }
     .svg-txt { font-family: sans-serif; font-size: 11px; fill: #1c1917; }
     .svg-txt-bold { font-family: sans-serif; font-size: 11px; fill: #1c1917; font-weight: bold; }
     .svg-lbl-box { fill: none; stroke: #1c1917; stroke-width: 1; }
-    .svg-wire { fill: none; stroke: #1c1917; stroke-width: 1.5; }
     .svg-anno { font-family: ui-monospace, monospace; font-size: 13px; font-weight: bold; fill: #dc2626; }
   </style>
 </head>
@@ -1348,7 +1336,6 @@ SOFTWARE.
   <script>
     // 定义 CSS class 常量，匹配 Style Guide[cite: 1]
     const clsInput = "w-full text-sm rounded-lg border border-stone-300 p-2 focus:ring-2 focus:ring-sky-400 focus:outline-none bg-white mono text-stone-800";
-    const clsReadonly = "w-full text-sm rounded-lg border border-stone-200 p-2 bg-stone-100 text-stone-500 cursor-not-allowed mono focus:outline-none";
     const clsLabel = "block text-sm font-medium text-stone-700 mb-1";
 
     // User input can appear in the function-block preview. Render it as text.
@@ -1382,9 +1369,6 @@ SOFTWARE.
       const cpu = document.getElementById('cpuType').value;
       const locSel = document.getElementById('interfaceLoc');
       const trgSel = document.getElementById('commTarget');
-      
-      const currentLoc = locSel.value;
-      const currentTrg = trgSel.value;
 
       // 步骤1：基于 CPU 禁用/隐藏非法的 loc 选项
       // CPU 串口与 CAN 口仅 M340 具备；M340 不支持远程子站（rio 选项直接移除）
@@ -1438,7 +1422,7 @@ SOFTWARE.
       if (!allowedPos.includes(posSel.value)) posSel.value = allowedPos[0];
 
       updateFbOptions();
-      updateSVG(cpu);
+      updateSVG();
       renderDynamicInputs();
       calculateAddress(); // 结果区常驻：任何配置变化都实时重算
     }
@@ -1637,7 +1621,6 @@ SOFTWARE.
 
       // ---- 链路与末端从站设备（L 形接线）----
       const tx = rackX + rackW + 30;           // 设备箱左缘
-      const tcx = tx + 14;                     // 设备箱中心 x
       const wire = (pts) => `<polyline points="${pts}" fill="none" stroke="${BLUE}" stroke-width="2.5"/>`;
       const devBox = (y, label, bx = tx) =>
         `<rect x="${bx}" y="${y}" width="28" height="28" fill="#ffffff" stroke="${BLUE}" stroke-width="2"/>`
@@ -1711,12 +1694,6 @@ SOFTWARE.
       document.getElementById('parseSchematicContent').innerHTML = content;
     }
 
-    function buildInputHTML(id, label, value, isFixed = false, type="text") {
-      const cssClass = isFixed ? clsReadonly : clsInput;
-      const readOnlyAttr = isFixed ? "readonly" : "";
-      return `<div class="flex-1 min-w-[10rem]"><label class="${clsLabel}">${label}</label><input type="${type}" id="${id}" value="${value}" class="${cssClass}" ${readOnlyAttr} oninput="autoRecalc()"></div>`;
-    }
-
     function buildSelectHTML(id, label, options, subNote = '') {
       const noteLine = subNote ? `<p class="text-xs leading-4 text-stone-400 mb-1 whitespace-nowrap">${subNote}</p>` : '';
       let optsHTML = options.map(o => `<option value="${o.val}">${o.text}</option>`).join('');
@@ -1730,9 +1707,7 @@ SOFTWARE.
     function rmcRule(cpu, loc, rackPos) {
       const extMax = (cpu === 'M580') ? 7 : 4; // 本地扩展机架 r 上限：M580 = 7 / M340 = 4
       if (loc === 'cpu_eth')     return { fixed:{r:0,m:0,c:3}, def:{}, hint:'固定值：CPU 本体网口恒为 0.0.3' };
-      if (loc === 'cpu_serial')  return cpu === 'M340'
-                                   ? { fixed:{r:0,m:0,c:0}, def:{}, hint:'固定值：M340 CPU 串口恒为 0.0.0' }
-                                   : { fixed:{}, def:{r:0,m:0,c:0}, hint:'' };
+      if (loc === 'cpu_serial')  return { fixed:{r:0,m:0,c:0}, def:{}, hint:'固定值：M340 CPU 串口恒为 0.0.0' };
       if (loc === 'cpu_can')     return { fixed:{r:0,m:0,c:2}, def:{}, hint:'固定值：M340 CPU 的 CAN 口恒为 0.0.2' };
       if (loc === 'rack_eth') {
         if (rackPos === 'local_ext') return { fixed:{c:0}, def:{r:1,m:1}, rRange:[1, extMax], hint:`扩展机架：r = 1-${extMax} 必填；c 恒为 0` };
@@ -2095,9 +2070,9 @@ SOFTWARE.
 
       // 功能块左侧输入管脚（参数值在管脚名前）；右侧输出管脚 RECP
       let pins;
-      if (fb === 'READ_VAR')       pins = [['ADR', adr, 'ADDM'], ['OBJ', `'${obj}'`, 'STRING'], ['NUM', num, 'INT'], ['NB', nb, 'INT']];
-      else if (fb === 'WRITE_VAR') pins = [['ADR', adr, 'ADDM'], ['OBJ', `'${obj}'`, 'STRING'], ['NUM', num, 'INT'], ['NB', nb, 'INT'], ['EMIS', emis, 'ARRAY']];
-      else                         pins = [['ADR', adr, 'ADDM'], ['TYP', action, 'INT'], ['EMIS', emis, 'ARRAY'], ['GEST', gest, 'ARRAY']];
+      if (fb === 'READ_VAR')       pins = [['ADR', adr], ['OBJ', `'${obj}'`], ['NUM', num], ['NB', nb]];
+      else if (fb === 'WRITE_VAR') pins = [['ADR', adr], ['OBJ', `'${obj}'`], ['NUM', num], ['NB', nb], ['EMIS', emis]];
+      else                         pins = [['ADR', adr], ['TYP', action], ['EMIS', emis], ['GEST', gest]];
 
       // 三栏结构：左侧参数值列（管脚前）｜功能块（管脚名）｜右侧输出值列
       const rowCls = 'py-1.5 whitespace-nowrap';
@@ -2212,7 +2187,7 @@ SOFTWARE.
 
       document.getElementById('resDescription').textContent = desc;
 
-      parts.forEach((p, idx) => {
+      parts.forEach(p => {
         // 使用 CSS 伪类替代 JS 斑马纹计算，保证纯展示逻辑：高亮行 hl
         const trClass = "border-b border-stone-200 hover:bg-stone-50 transition-colors";
         const tr = document.createElement('tr');
