@@ -31,916 +31,7 @@ SOFTWARE.
 
 */
 /*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
-@layer properties;
-@layer theme, base, components, utilities;
-@layer theme {
-  :root, :host {
-    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
-      "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
-      "Segoe UI Symbol", "Noto Color Emoji";
-    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
-      "Courier New", monospace;
-    --color-red-400: oklch(70.4% 0.191 22.216);
-    --color-red-500: oklch(63.7% 0.237 25.331);
-    --color-amber-500: oklch(76.9% 0.188 70.08);
-    --color-yellow-200: oklch(94.5% 0.129 101.54);
-    --color-white: #fff;
-    --spacing: 0.25rem;
-    --container-md: 28rem;
-    --text-xs: 0.75rem;
-    --text-xs--line-height: calc(1 / 0.75);
-    --text-sm: 0.875rem;
-    --text-sm--line-height: calc(1.25 / 0.875);
-    --text-lg: 1.125rem;
-    --text-lg--line-height: calc(1.75 / 1.125);
-    --text-2xl: 1.5rem;
-    --text-2xl--line-height: calc(2 / 1.5);
-    --text-3xl: 1.875rem;
-    --text-3xl--line-height: calc(2.25 / 1.875);
-    --font-weight-normal: 400;
-    --font-weight-medium: 500;
-    --font-weight-semibold: 600;
-    --font-weight-bold: 700;
-    --tracking-tight: -0.025em;
-    --radius-md: 0.375rem;
-    --radius-lg: 0.5rem;
-    --radius-xl: 0.75rem;
-    --radius-2xl: 1rem;
-    --default-transition-duration: 150ms;
-    --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-    --default-font-family: var(--font-sans);
-    --default-mono-font-family: var(--font-mono);
-  }
-}
-@layer base {
-  *, ::after, ::before, ::backdrop, ::file-selector-button {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    border: 0 solid;
-  }
-  html, :host {
-    line-height: 1.5;
-    -webkit-text-size-adjust: 100%;
-    tab-size: 4;
-    font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");
-    font-feature-settings: var(--default-font-feature-settings, normal);
-    font-variation-settings: var(--default-font-variation-settings, normal);
-    -webkit-tap-highlight-color: transparent;
-  }
-  hr {
-    height: 0;
-    color: inherit;
-    border-top-width: 1px;
-  }
-  abbr:where([title]) {
-    -webkit-text-decoration: underline dotted;
-    text-decoration: underline dotted;
-  }
-  h1, h2, h3, h4, h5, h6 {
-    font-size: inherit;
-    font-weight: inherit;
-  }
-  a {
-    color: inherit;
-    -webkit-text-decoration: inherit;
-    text-decoration: inherit;
-  }
-  b, strong {
-    font-weight: bolder;
-  }
-  code, kbd, samp, pre {
-    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
-    font-feature-settings: var(--default-mono-font-feature-settings, normal);
-    font-variation-settings: var(--default-mono-font-variation-settings, normal);
-    font-size: 1em;
-  }
-  small {
-    font-size: 80%;
-  }
-  sub, sup {
-    font-size: 75%;
-    line-height: 0;
-    position: relative;
-    vertical-align: baseline;
-  }
-  sub {
-    bottom: -0.25em;
-  }
-  sup {
-    top: -0.5em;
-  }
-  table {
-    text-indent: 0;
-    border-color: inherit;
-    border-collapse: collapse;
-  }
-  :-moz-focusring:where(:not(iframe)) {
-    outline: auto;
-  }
-  progress {
-    vertical-align: baseline;
-  }
-  summary {
-    display: list-item;
-  }
-  ol, ul, menu {
-    list-style: none;
-  }
-  img, svg, video, canvas, audio, iframe, embed, object {
-    display: block;
-    vertical-align: middle;
-  }
-  img, video {
-    max-width: 100%;
-    height: auto;
-  }
-  button, input, select, optgroup, textarea, ::file-selector-button {
-    font: inherit;
-    font-feature-settings: inherit;
-    font-variation-settings: inherit;
-    letter-spacing: inherit;
-    color: inherit;
-    border-radius: 0;
-    background-color: transparent;
-    opacity: 1;
-  }
-  :where(select:is([multiple], [size])) optgroup {
-    font-weight: bolder;
-  }
-  :where(select:is([multiple], [size])) optgroup option {
-    padding-inline-start: 20px;
-  }
-  ::file-selector-button {
-    margin-inline-end: 4px;
-  }
-  ::placeholder {
-    opacity: 1;
-  }
-  @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
-    ::placeholder {
-      color: currentcolor;
-      @supports (color: color-mix(in lab, red, red)) {
-        color: color-mix(in oklab, currentcolor 50%, transparent);
-      }
-    }
-  }
-  textarea {
-    resize: vertical;
-  }
-  ::-webkit-search-decoration {
-    -webkit-appearance: none;
-  }
-  ::-webkit-date-and-time-value {
-    min-height: 1lh;
-    text-align: inherit;
-  }
-  ::-webkit-datetime-edit {
-    display: inline-flex;
-  }
-  ::-webkit-datetime-edit-fields-wrapper {
-    padding: 0;
-  }
-  ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
-    padding-block: 0;
-  }
-  ::-webkit-calendar-picker-indicator {
-    line-height: 1;
-  }
-  :-moz-ui-invalid {
-    box-shadow: none;
-  }
-  button, input:where([type="button"], [type="reset"], [type="submit"]), ::file-selector-button {
-    appearance: button;
-  }
-  ::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
-    height: auto;
-  }
-  [hidden]:where(:not([hidden="until-found"])) {
-    display: none !important;
-  }
-}
-@layer utilities {
-  .absolute {
-    position: absolute;
-  }
-  .relative {
-    position: relative;
-  }
-  .top-1\/2 {
-    top: calc(1 / 2 * 100%);
-  }
-  .top-2 {
-    top: calc(var(--spacing) * 2);
-  }
-  .right-1 {
-    right: var(--spacing);
-  }
-  .right-2 {
-    right: calc(var(--spacing) * 2);
-  }
-  .container {
-    width: 100%;
-    @media (width >= 40rem) {
-      max-width: 40rem;
-    }
-    @media (width >= 48rem) {
-      max-width: 48rem;
-    }
-    @media (width >= 64rem) {
-      max-width: 64rem;
-    }
-    @media (width >= 80rem) {
-      max-width: 80rem;
-    }
-    @media (width >= 96rem) {
-      max-width: 96rem;
-    }
-  }
-  .-mx-3 {
-    margin-inline: calc(var(--spacing) * -3);
-  }
-  .mx-auto {
-    margin-inline: auto;
-  }
-  .mt-1 {
-    margin-top: var(--spacing);
-  }
-  .mt-3 {
-    margin-top: calc(var(--spacing) * 3);
-  }
-  .mt-4 {
-    margin-top: calc(var(--spacing) * 4);
-  }
-  .mt-6 {
-    margin-top: calc(var(--spacing) * 6);
-  }
-  .mb-1 {
-    margin-bottom: var(--spacing);
-  }
-  .mb-2 {
-    margin-bottom: calc(var(--spacing) * 2);
-  }
-  .mb-3 {
-    margin-bottom: calc(var(--spacing) * 3);
-  }
-  .mb-4 {
-    margin-bottom: calc(var(--spacing) * 4);
-  }
-  .mb-5 {
-    margin-bottom: calc(var(--spacing) * 5);
-  }
-  .mb-6 {
-    margin-bottom: calc(var(--spacing) * 6);
-  }
-  .mb-8 {
-    margin-bottom: calc(var(--spacing) * 8);
-  }
-  .ml-1 {
-    margin-left: var(--spacing);
-  }
-  .block {
-    display: block;
-  }
-  .flex {
-    display: flex;
-  }
-  .grid {
-    display: grid;
-  }
-  .hidden {
-    display: none;
-  }
-  .inline-block {
-    display: inline-block;
-  }
-  .table {
-    display: table;
-  }
-  .h-4 {
-    height: calc(var(--spacing) * 4);
-  }
-  .h-auto {
-    height: auto;
-  }
-  .min-h-\[1\.25rem\] {
-    min-height: 1.25rem;
-  }
-  .min-h-screen {
-    min-height: 100vh;
-  }
-  .w-1\/2 {
-    width: calc(1 / 2 * 100%);
-  }
-  .w-1\/4 {
-    width: calc(1 / 4 * 100%);
-  }
-  .w-4 {
-    width: calc(var(--spacing) * 4);
-  }
-  .w-\[15rem\] {
-    width: 15rem;
-  }
-  .w-full {
-    width: 100%;
-  }
-  .max-w-\[24rem\] {
-    max-width: 24rem;
-  }
-  .max-w-\[32rem\] {
-    max-width: 32rem;
-  }
-  .max-w-md {
-    max-width: var(--container-md);
-  }
-  .min-w-0 {
-    min-width: 0px;
-  }
-  .min-w-\[4\.5rem\] {
-    min-width: 4.5rem;
-  }
-  .min-w-\[6\.5rem\] {
-    min-width: 6.5rem;
-  }
-  .min-w-\[9rem\] {
-    min-width: 9rem;
-  }
-  .min-w-\[10rem\] {
-    min-width: 10rem;
-  }
-  .min-w-\[11rem\] {
-    min-width: 11rem;
-  }
-  .min-w-\[12rem\] {
-    min-width: 12rem;
-  }
-  .min-w-\[14rem\] {
-    min-width: 14rem;
-  }
-  .flex-1 {
-    flex: 1;
-  }
-  .flex-none {
-    flex: none;
-  }
-  .shrink-0 {
-    flex-shrink: 0;
-  }
-  .basis-full {
-    flex-basis: 100%;
-  }
-  .-translate-y-1\/2 {
-    --tw-translate-y: calc(calc(1 / 2 * 100%) * -1);
-    translate: var(--tw-translate-x) var(--tw-translate-y);
-  }
-  .cursor-not-allowed {
-    cursor: not-allowed;
-  }
-  .cursor-pointer {
-    cursor: pointer;
-  }
-  .list-inside {
-    list-style-position: inside;
-  }
-  .list-disc {
-    list-style-type: disc;
-  }
-  .flex-col {
-    flex-direction: column;
-  }
-  .flex-wrap {
-    flex-wrap: wrap;
-  }
-  .items-center {
-    align-items: center;
-  }
-  .items-end {
-    align-items: flex-end;
-  }
-  .items-start {
-    align-items: flex-start;
-  }
-  .justify-between {
-    justify-content: space-between;
-  }
-  .justify-center {
-    justify-content: center;
-  }
-  .gap-1 {
-    gap: var(--spacing);
-  }
-  .gap-1\.5 {
-    gap: calc(var(--spacing) * 1.5);
-  }
-  .gap-2 {
-    gap: calc(var(--spacing) * 2);
-  }
-  .gap-4 {
-    gap: calc(var(--spacing) * 4);
-  }
-  .gap-6 {
-    gap: calc(var(--spacing) * 6);
-  }
-  :where(.space-y-1 > :not(:last-child)) {
-    --tw-space-y-reverse: 0;
-    margin-block-start: calc(var(--spacing) * var(--tw-space-y-reverse));
-    margin-block-end: calc(var(--spacing) * calc(1 - var(--tw-space-y-reverse)));
-  }
-  :where(.space-y-5 > :not(:last-child)) {
-    --tw-space-y-reverse: 0;
-    margin-block-start: calc(calc(var(--spacing) * 5) * var(--tw-space-y-reverse));
-    margin-block-end: calc(calc(var(--spacing) * 5) * calc(1 - var(--tw-space-y-reverse)));
-  }
-  .gap-x-5 {
-    column-gap: calc(var(--spacing) * 5);
-  }
-  .gap-x-8 {
-    column-gap: calc(var(--spacing) * 8);
-  }
-  .gap-y-4 {
-    row-gap: calc(var(--spacing) * 4);
-  }
-  :where(.divide-y > :not(:last-child)) {
-    --tw-divide-y-reverse: 0;
-    border-bottom-style: var(--tw-border-style);
-    border-top-style: var(--tw-border-style);
-    border-top-width: calc(1px * var(--tw-divide-y-reverse));
-    border-bottom-width: calc(1px * calc(1 - var(--tw-divide-y-reverse)));
-  }
-  :where(.divide-stone-200 > :not(:last-child)) {
-    border-color: #E5E2D8;
-  }
-  .overflow-x-auto {
-    overflow-x: auto;
-  }
-  .rounded {
-    border-radius: 0.25rem;
-  }
-  .rounded-2xl {
-    border-radius: var(--radius-2xl);
-  }
-  .rounded-lg {
-    border-radius: var(--radius-lg);
-  }
-  .rounded-md {
-    border-radius: var(--radius-md);
-  }
-  .rounded-xl {
-    border-radius: var(--radius-xl);
-  }
-  .border {
-    border-style: var(--tw-border-style);
-    border-width: 1px;
-  }
-  .border-r {
-    border-right-style: var(--tw-border-style);
-    border-right-width: 1px;
-  }
-  .border-b {
-    border-bottom-style: var(--tw-border-style);
-    border-bottom-width: 1px;
-  }
-  .border-red-400 {
-    border-color: var(--color-red-400);
-  }
-  .border-sky-200 {
-    border-color: #F2CFC0;
-  }
-  .border-sky-500 {
-    border-color: #D97757;
-  }
-  .border-stone-100 {
-    border-color: #F3F1EA;
-  }
-  .border-stone-200 {
-    border-color: #E5E2D8;
-  }
-  .border-stone-300 {
-    border-color: #CFCAC0;
-  }
-  .border-transparent {
-    border-color: transparent;
-  }
-  .bg-sky-50 {
-    background-color: #FDF3EF;
-  }
-  .bg-sky-100\/50 {
-    background-color: color-mix(in oklab, #FDF3EF 50%, transparent);
-  }
-  .bg-sky-500 {
-    background-color: #D97757;
-  }
-  .bg-stone-50 {
-    background-color: #FCFBF9;
-  }
-  .bg-stone-100 {
-    background-color: #F3F1EA;
-  }
-  .bg-transparent {
-    background-color: transparent;
-  }
-  .bg-white {
-    background-color: var(--color-white);
-  }
-  .bg-yellow-200\/70 {
-    background-color: color-mix(in srgb, oklch(94.5% 0.129 101.54) 70%, transparent);
-    @supports (color: color-mix(in lab, red, red)) {
-      background-color: color-mix(in oklab, var(--color-yellow-200) 70%, transparent);
-    }
-  }
-  .p-1\.5 {
-    padding: calc(var(--spacing) * 1.5);
-  }
-  .p-2 {
-    padding: calc(var(--spacing) * 2);
-  }
-  .p-2\.5 {
-    padding: calc(var(--spacing) * 2.5);
-  }
-  .p-3 {
-    padding: calc(var(--spacing) * 3);
-  }
-  .p-4 {
-    padding: calc(var(--spacing) * 4);
-  }
-  .px-1 {
-    padding-inline: var(--spacing);
-  }
-  .px-2 {
-    padding-inline: calc(var(--spacing) * 2);
-  }
-  .px-3 {
-    padding-inline: calc(var(--spacing) * 3);
-  }
-  .px-4 {
-    padding-inline: calc(var(--spacing) * 4);
-  }
-  .px-6 {
-    padding-inline: calc(var(--spacing) * 6);
-  }
-  .py-0\.5 {
-    padding-block: calc(var(--spacing) * 0.5);
-  }
-  .py-1\.5 {
-    padding-block: calc(var(--spacing) * 1.5);
-  }
-  .py-2 {
-    padding-block: calc(var(--spacing) * 2);
-  }
-  .py-2\.5 {
-    padding-block: calc(var(--spacing) * 2.5);
-  }
-  .py-8 {
-    padding-block: calc(var(--spacing) * 8);
-  }
-  .pt-4 {
-    padding-top: calc(var(--spacing) * 4);
-  }
-  .pr-3\.5 {
-    padding-right: calc(var(--spacing) * 3.5);
-  }
-  .pr-11 {
-    padding-right: calc(var(--spacing) * 11);
-  }
-  .pr-12 {
-    padding-right: calc(var(--spacing) * 12);
-  }
-  .pb-2 {
-    padding-bottom: calc(var(--spacing) * 2);
-  }
-  .pb-4 {
-    padding-bottom: calc(var(--spacing) * 4);
-  }
-  .pb-5 {
-    padding-bottom: calc(var(--spacing) * 5);
-  }
-  .pl-3\.5 {
-    padding-left: calc(var(--spacing) * 3.5);
-  }
-  .text-center {
-    text-align: center;
-  }
-  .text-left {
-    text-align: left;
-  }
-  .text-right {
-    text-align: right;
-  }
-  .align-top {
-    vertical-align: top;
-  }
-  .font-sans {
-    font-family: var(--font-sans);
-  }
-  .text-2xl {
-    font-size: var(--text-2xl);
-    line-height: var(--tw-leading, var(--text-2xl--line-height));
-  }
-  .text-lg {
-    font-size: var(--text-lg);
-    line-height: var(--tw-leading, var(--text-lg--line-height));
-  }
-  .text-sm {
-    font-size: var(--text-sm);
-    line-height: var(--tw-leading, var(--text-sm--line-height));
-  }
-  .text-xs {
-    font-size: var(--text-xs);
-    line-height: var(--tw-leading, var(--text-xs--line-height));
-  }
-  .leading-4 {
-    --tw-leading: calc(var(--spacing) * 4);
-    line-height: calc(var(--spacing) * 4);
-  }
-  .leading-6 {
-    --tw-leading: calc(var(--spacing) * 6);
-    line-height: calc(var(--spacing) * 6);
-  }
-  .font-bold {
-    --tw-font-weight: var(--font-weight-bold);
-    font-weight: var(--font-weight-bold);
-  }
-  .font-medium {
-    --tw-font-weight: var(--font-weight-medium);
-    font-weight: var(--font-weight-medium);
-  }
-  .font-normal {
-    --tw-font-weight: var(--font-weight-normal);
-    font-weight: var(--font-weight-normal);
-  }
-  .font-semibold {
-    --tw-font-weight: var(--font-weight-semibold);
-    font-weight: var(--font-weight-semibold);
-  }
-  .tracking-tight {
-    --tw-tracking: var(--tracking-tight);
-    letter-spacing: var(--tracking-tight);
-  }
-  .whitespace-nowrap {
-    white-space: nowrap;
-  }
-  .text-amber-500 {
-    color: var(--color-amber-500);
-  }
-  .text-red-500 {
-    color: var(--color-red-500);
-  }
-  .text-sky-600 {
-    color: #BE5B3B;
-  }
-  .text-sky-700 {
-    color: #A3472B;
-  }
-  .text-stone-400 {
-    color: #8C887E;
-  }
-  .text-stone-500 {
-    color: #77736A;
-  }
-  .text-stone-600 {
-    color: #5C5A54;
-  }
-  .text-stone-700 {
-    color: #48463F;
-  }
-  .text-stone-800 {
-    color: #282723;
-  }
-  .text-stone-900 {
-    color: #141413;
-  }
-  .text-white {
-    color: var(--color-white);
-  }
-  .accent-sky-600 {
-    accent-color: #BE5B3B;
-  }
-  .shadow-inner {
-    --tw-shadow: inset 0 2px 4px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.05));
-    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
-  }
-  .shadow-sm {
-    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
-    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
-  }
-  .outline {
-    outline-style: var(--tw-outline-style);
-    outline-width: 1px;
-  }
-  .transition {
-    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events;
-    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
-    transition-duration: var(--tw-duration, var(--default-transition-duration));
-  }
-  .transition-all {
-    transition-property: all;
-    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
-    transition-duration: var(--tw-duration, var(--default-transition-duration));
-  }
-  .transition-colors {
-    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
-    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
-    transition-duration: var(--tw-duration, var(--default-transition-duration));
-  }
-  .odd\:bg-white:nth-child(odd) {
-    background-color: var(--color-white);
-  }
-  .even\:bg-stone-50:nth-child(even) {
-    background-color: #FCFBF9;
-  }
-  @media (hover: hover) {
-    .hover\:bg-sky-600:hover {
-      background-color: #BE5B3B;
-    }
-    .hover\:bg-stone-50:hover {
-      background-color: #FCFBF9;
-    }
-    .hover\:text-stone-900:hover {
-      color: #141413;
-    }
-  }
-  .focus\:ring-2:focus {
-    --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
-    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
-  }
-  .focus\:ring-sky-400:focus {
-    --tw-ring-color: #D97757;
-  }
-  .focus\:outline-none:focus {
-    --tw-outline-style: none;
-    outline-style: none;
-  }
-  @media (width >= 40rem) {
-    .sm\:flex-row {
-      flex-direction: row;
-    }
-    .sm\:items-center {
-      align-items: center;
-    }
-    .sm\:p-5 {
-      padding: calc(var(--spacing) * 5);
-    }
-    .sm\:p-6 {
-      padding: calc(var(--spacing) * 6);
-    }
-    .sm\:px-6 {
-      padding-inline: calc(var(--spacing) * 6);
-    }
-    .sm\:text-left {
-      text-align: left;
-    }
-    .sm\:text-3xl {
-      font-size: var(--text-3xl);
-      line-height: var(--tw-leading, var(--text-3xl--line-height));
-    }
-    .sm\:text-sm {
-      font-size: var(--text-sm);
-      line-height: var(--tw-leading, var(--text-sm--line-height));
-    }
-  }
-}
-@property --tw-translate-x {
-  syntax: "*";
-  inherits: false;
-  initial-value: 0;
-}
-@property --tw-translate-y {
-  syntax: "*";
-  inherits: false;
-  initial-value: 0;
-}
-@property --tw-translate-z {
-  syntax: "*";
-  inherits: false;
-  initial-value: 0;
-}
-@property --tw-space-y-reverse {
-  syntax: "*";
-  inherits: false;
-  initial-value: 0;
-}
-@property --tw-divide-y-reverse {
-  syntax: "*";
-  inherits: false;
-  initial-value: 0;
-}
-@property --tw-border-style {
-  syntax: "*";
-  inherits: false;
-  initial-value: solid;
-}
-@property --tw-leading {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-font-weight {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-tracking {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-shadow {
-  syntax: "*";
-  inherits: false;
-  initial-value: 0 0 #0000;
-}
-@property --tw-shadow-color {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-shadow-alpha {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 100%;
-}
-@property --tw-inset-shadow {
-  syntax: "*";
-  inherits: false;
-  initial-value: 0 0 #0000;
-}
-@property --tw-inset-shadow-color {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-inset-shadow-alpha {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 100%;
-}
-@property --tw-ring-color {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-ring-shadow {
-  syntax: "*";
-  inherits: false;
-  initial-value: 0 0 #0000;
-}
-@property --tw-inset-ring-color {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-inset-ring-shadow {
-  syntax: "*";
-  inherits: false;
-  initial-value: 0 0 #0000;
-}
-@property --tw-ring-inset {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-ring-offset-width {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0px;
-}
-@property --tw-ring-offset-color {
-  syntax: "*";
-  inherits: false;
-  initial-value: #fff;
-}
-@property --tw-ring-offset-shadow {
-  syntax: "*";
-  inherits: false;
-  initial-value: 0 0 #0000;
-}
-@property --tw-outline-style {
-  syntax: "*";
-  inherits: false;
-  initial-value: solid;
-}
-@layer properties {
-  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
-    *, ::before, ::after, ::backdrop {
-      --tw-translate-x: 0;
-      --tw-translate-y: 0;
-      --tw-translate-z: 0;
-      --tw-space-y-reverse: 0;
-      --tw-divide-y-reverse: 0;
-      --tw-border-style: solid;
-      --tw-leading: initial;
-      --tw-font-weight: initial;
-      --tw-tracking: initial;
-      --tw-shadow: 0 0 #0000;
-      --tw-shadow-color: initial;
-      --tw-shadow-alpha: 100%;
-      --tw-inset-shadow: 0 0 #0000;
-      --tw-inset-shadow-color: initial;
-      --tw-inset-shadow-alpha: 100%;
-      --tw-ring-color: initial;
-      --tw-ring-shadow: 0 0 #0000;
-      --tw-inset-ring-color: initial;
-      --tw-inset-ring-shadow: 0 0 #0000;
-      --tw-ring-inset: initial;
-      --tw-ring-offset-width: 0px;
-      --tw-ring-offset-color: #fff;
-      --tw-ring-offset-shadow: 0 0 #0000;
-      --tw-outline-style: solid;
-    }
-  }
-}
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-translate-x:0;--tw-translate-y:0;--tw-translate-z:0;--tw-space-y-reverse:0;--tw-divide-y-reverse:0;--tw-border-style:solid;--tw-leading:initial;--tw-font-weight:initial;--tw-tracking:initial;--tw-outline-style:solid;--tw-shadow:0 0 #0000;--tw-shadow-color:initial;--tw-shadow-alpha:100%;--tw-inset-shadow:0 0 #0000;--tw-inset-shadow-color:initial;--tw-inset-shadow-alpha:100%;--tw-ring-color:initial;--tw-ring-shadow:0 0 #0000;--tw-inset-ring-color:initial;--tw-inset-ring-shadow:0 0 #0000;--tw-ring-inset:initial;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-offset-shadow:0 0 #0000}}}@layer theme{:root,:host{--font-sans:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";--font-mono:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;--color-red-400:oklch(70.4% .191 22.216);--color-red-500:oklch(63.7% .237 25.331);--color-amber-500:oklch(76.9% .188 70.08);--color-yellow-200:oklch(94.5% .129 101.54);--color-white:#fff;--spacing:.25rem;--container-md:28rem;--text-xs:.75rem;--text-xs--line-height:calc(1 / .75);--text-sm:.875rem;--text-sm--line-height:calc(1.25 / .875);--text-lg:1.125rem;--text-lg--line-height:calc(1.75 / 1.125);--text-2xl:1.5rem;--text-2xl--line-height:calc(2 / 1.5);--text-3xl:1.875rem;--text-3xl--line-height:calc(2.25 / 1.875);--font-weight-normal:400;--font-weight-medium:500;--font-weight-semibold:600;--font-weight-bold:700;--tracking-tight:-.025em;--default-transition-duration:.15s;--default-transition-timing-function:cubic-bezier(.4, 0, .2, 1);--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring:where(:not(iframe)){outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab, currentcolor 50%, transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}::-webkit-calendar-picker-indicator{line-height:1}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer components;@layer utilities{.absolute{position:absolute}.relative{position:relative}.top-1\/2{top:50%}.top-2{top:calc(var(--spacing) * 2)}.right-1{right:var(--spacing)}.right-2{right:calc(var(--spacing) * 2)}.container{width:100%}@media (min-width:40rem){.container{max-width:40rem}}@media (min-width:48rem){.container{max-width:48rem}}@media (min-width:64rem){.container{max-width:64rem}}@media (min-width:80rem){.container{max-width:80rem}}@media (min-width:96rem){.container{max-width:96rem}}.-mx-3{margin-inline:calc(var(--spacing) * -3)}.mx-auto{margin-inline:auto}.mt-1{margin-top:var(--spacing)}.mt-3{margin-top:calc(var(--spacing) * 3)}.mt-4{margin-top:calc(var(--spacing) * 4)}.mt-6{margin-top:calc(var(--spacing) * 6)}.mb-1{margin-bottom:var(--spacing)}.mb-2{margin-bottom:calc(var(--spacing) * 2)}.mb-3{margin-bottom:calc(var(--spacing) * 3)}.mb-4{margin-bottom:calc(var(--spacing) * 4)}.mb-5{margin-bottom:calc(var(--spacing) * 5)}.mb-6{margin-bottom:calc(var(--spacing) * 6)}.mb-8{margin-bottom:calc(var(--spacing) * 8)}.ml-1{margin-left:var(--spacing)}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.inline-block{display:inline-block}.table{display:table}.h-4{height:calc(var(--spacing) * 4)}.h-auto{height:auto}.min-h-\[1\.25rem\]{min-height:1.25rem}.min-h-screen{min-height:100vh}.w-1\/2{width:50%}.w-1\/4{width:25%}.w-4{width:calc(var(--spacing) * 4)}.w-\[15rem\]{width:15rem}.w-full{width:100%}.max-w-\[24rem\]{max-width:24rem}.max-w-\[32rem\]{max-width:32rem}.max-w-md{max-width:var(--container-md)}.min-w-0{min-width:0}.min-w-\[4\.5rem\]{min-width:4.5rem}.min-w-\[6\.5rem\]{min-width:6.5rem}.min-w-\[9rem\]{min-width:9rem}.min-w-\[10rem\]{min-width:10rem}.min-w-\[11rem\]{min-width:11rem}.min-w-\[12rem\]{min-width:12rem}.min-w-\[14rem\]{min-width:14rem}.flex-1{flex:1}.flex-none{flex:none}.shrink-0{flex-shrink:0}.basis-full{flex-basis:100%}.-translate-y-1\/2{--tw-translate-y:calc(calc(1 / 2 * 100%) * -1);translate:var(--tw-translate-x) var(--tw-translate-y)}.cursor-not-allowed{cursor:not-allowed}.cursor-pointer{cursor:pointer}.list-inside{list-style-position:inside}.list-disc{list-style-type:disc}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.items-end{align-items:flex-end}.items-start{align-items:flex-start}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.gap-1{gap:var(--spacing)}.gap-1\.5{gap:calc(var(--spacing) * 1.5)}.gap-2{gap:calc(var(--spacing) * 2)}.gap-4{gap:calc(var(--spacing) * 4)}.gap-6{gap:calc(var(--spacing) * 6)}:where(.space-y-1>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(var(--spacing) * var(--tw-space-y-reverse));margin-block-end:calc(var(--spacing) * calc(1 - var(--tw-space-y-reverse)))}:where(.space-y-5>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(calc(var(--spacing) * 5) * var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing) * 5) * calc(1 - var(--tw-space-y-reverse)))}.gap-x-5{column-gap:calc(var(--spacing) * 5)}.gap-x-8{column-gap:calc(var(--spacing) * 8)}.gap-y-4{row-gap:calc(var(--spacing) * 4)}:where(.divide-y>:not(:last-child)){--tw-divide-y-reverse:0;border-bottom-style:var(--tw-border-style);border-top-style:var(--tw-border-style);border-top-width:calc(1px * var(--tw-divide-y-reverse));border-bottom-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)))}:where(.divide-stone-200>:not(:last-child)){border-color:#e5e2d8}.overflow-x-auto{overflow-x:auto}.border{border-style:var(--tw-border-style);border-width:1px}.border-r{border-right-style:var(--tw-border-style);border-right-width:1px}.border-b{border-bottom-style:var(--tw-border-style);border-bottom-width:1px}.border-red-400{border-color:var(--color-red-400)}.border-sky-200{border-color:#f2cfc0}.border-sky-500{border-color:#d97757}.border-stone-100{border-color:#f3f1ea}.border-stone-200{border-color:#e5e2d8}.border-stone-300{border-color:#cfcac0}.border-transparent{border-color:#0000}.bg-sky-50{background-color:#fdf3ef}.bg-sky-100\/50{background-color:oklab(97.0838% .00878137 .00826961/.5)}.bg-sky-500{background-color:#d97757}.bg-stone-50{background-color:#fcfbf9}.bg-stone-100{background-color:#f3f1ea}.bg-transparent{background-color:#0000}.bg-white{background-color:var(--color-white)}.bg-yellow-200\/70{background-color:#fff085b3}@supports (color:color-mix(in lab, red, red)){.bg-yellow-200\/70{background-color:color-mix(in oklab, var(--color-yellow-200) 70%, transparent)}}.p-1\.5{padding:calc(var(--spacing) * 1.5)}.p-2{padding:calc(var(--spacing) * 2)}.p-2\.5{padding:calc(var(--spacing) * 2.5)}.p-3{padding:calc(var(--spacing) * 3)}.p-4{padding:calc(var(--spacing) * 4)}.px-1{padding-inline:var(--spacing)}.px-2{padding-inline:calc(var(--spacing) * 2)}.px-3{padding-inline:calc(var(--spacing) * 3)}.px-4{padding-inline:calc(var(--spacing) * 4)}.px-6{padding-inline:calc(var(--spacing) * 6)}.py-0\.5{padding-block:calc(var(--spacing) * .5)}.py-1\.5{padding-block:calc(var(--spacing) * 1.5)}.py-2{padding-block:calc(var(--spacing) * 2)}.py-2\.5{padding-block:calc(var(--spacing) * 2.5)}.py-8{padding-block:calc(var(--spacing) * 8)}.pt-4{padding-top:calc(var(--spacing) * 4)}.pr-3\.5{padding-right:calc(var(--spacing) * 3.5)}.pr-11{padding-right:calc(var(--spacing) * 11)}.pr-12{padding-right:calc(var(--spacing) * 12)}.pb-2{padding-bottom:calc(var(--spacing) * 2)}.pb-4{padding-bottom:calc(var(--spacing) * 4)}.pb-5{padding-bottom:calc(var(--spacing) * 5)}.pl-3\.5{padding-left:calc(var(--spacing) * 3.5)}.text-center{text-align:center}.text-left{text-align:left}.text-right{text-align:right}.align-top{vertical-align:top}.font-sans{font-family:var(--font-sans)}.text-2xl{font-size:var(--text-2xl);line-height:var(--tw-leading,var(--text-2xl--line-height))}.text-lg{font-size:var(--text-lg);line-height:var(--tw-leading,var(--text-lg--line-height))}.text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.text-xs{font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height))}.leading-4{--tw-leading:calc(var(--spacing) * 4);line-height:calc(var(--spacing) * 4)}.leading-6{--tw-leading:calc(var(--spacing) * 6);line-height:calc(var(--spacing) * 6)}.font-bold{--tw-font-weight:var(--font-weight-bold);font-weight:var(--font-weight-bold)}.font-medium{--tw-font-weight:var(--font-weight-medium);font-weight:var(--font-weight-medium)}.font-normal{--tw-font-weight:var(--font-weight-normal);font-weight:var(--font-weight-normal)}.font-semibold{--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold)}.tracking-tight{--tw-tracking:var(--tracking-tight);letter-spacing:var(--tracking-tight)}.whitespace-nowrap{white-space:nowrap}.text-amber-500{color:var(--color-amber-500)}.text-red-500{color:var(--color-red-500)}.text-sky-600{color:#be5b3b}.text-sky-700{color:#a3472b}.text-stone-400{color:#8c887e}.text-stone-500{color:#77736a}.text-stone-600{color:#5c5a54}.text-stone-700{color:#48463f}.text-stone-800{color:#282723}.text-stone-900{color:#141413}.text-white{color:var(--color-white)}.accent-sky-600{accent-color:#be5b3b}.outline{outline-style:var(--tw-outline-style);outline-width:1px}.transition{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,opacity,box-shadow,transform,translate,scale,rotate,filter,-webkit-backdrop-filter,backdrop-filter,display,content-visibility,overlay,pointer-events;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-all{transition-property:all;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-colors{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.odd\:bg-white:nth-child(odd){background-color:var(--color-white)}.even\:bg-stone-50:nth-child(2n){background-color:#fcfbf9}@media (hover:hover){.hover\:bg-sky-600:hover{background-color:#be5b3b}.hover\:bg-stone-50:hover{background-color:#fcfbf9}.hover\:text-stone-900:hover{color:#141413}}.focus\:ring-2:focus{--tw-ring-shadow:var(--tw-ring-inset,) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.focus\:ring-sky-400:focus{--tw-ring-color:#d97757}.focus\:outline-none:focus{--tw-outline-style:none;outline-style:none}@media (min-width:40rem){.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:p-5{padding:calc(var(--spacing) * 5)}.sm\:p-6{padding:calc(var(--spacing) * 6)}.sm\:px-6{padding-inline:calc(var(--spacing) * 6)}.sm\:text-left{text-align:left}.sm\:text-3xl{font-size:var(--text-3xl);line-height:var(--tw-leading,var(--text-3xl--line-height))}.sm\:text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}}}@property --tw-translate-x{syntax:"*";inherits:false;initial-value:0}@property --tw-translate-y{syntax:"*";inherits:false;initial-value:0}@property --tw-translate-z{syntax:"*";inherits:false;initial-value:0}@property --tw-space-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-divide-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}@property --tw-outline-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:"*";inherits:false}@property --tw-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:"*";inherits:false}@property --tw-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:"*";inherits:false}@property --tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:"*";inherits:false}@property --tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:"*";inherits:false}@property --tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}
 </style>
   <style>
     :root {
@@ -982,7 +73,6 @@ SOFTWARE.
     header p { margin-top: 8px; font-size: 13px; color: var(--text-secondary); }
     h2 { font-size: 16px !important; }
     h3 { background: #F8F6F0; border-block: 1px solid var(--border-soft); padding: 8px 16px; font-size: 12px !important; }
-    .shadow-sm, .shadow-inner { box-shadow: none !important; }
     button { font-size: 13px; cursor: pointer; }
     button:focus-visible, a:focus-visible { outline: 2px solid var(--accent-clay-dark); outline-offset: 3px; }
     .mode-tabs { padding: 0 !important; border: 1px solid var(--border-strong); background: transparent !important; }
@@ -1051,30 +141,30 @@ SOFTWARE.
 
     <!-- 模式切换 Tabs -->
     <div class="mode-tabs flex max-w-md mb-6 mx-auto" role="group" aria-label="工作模式">
-      <button id="tabGenBtn" aria-pressed="true" aria-controls="panelGenerator" onclick="switchMode('generator')" class="flex-1 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-sky-500 text-white shadow-sm transition-all border border-sky-500">
+      <button id="tabGenBtn" aria-pressed="true" aria-controls="panelGenerator" onclick="switchMode('generator')" class="flex-1 py-2 text-xs sm:text-sm font-semibold bg-sky-500 text-white transition-all border border-sky-500">
         配置 ➔ 地址生成
       </button>
-      <button id="tabParseBtn" aria-pressed="false" aria-controls="panelParser" onclick="switchMode('parser')" class="flex-1 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-transparent text-stone-600 border border-transparent hover:text-stone-900 transition-all">
+      <button id="tabParseBtn" aria-pressed="false" aria-controls="panelParser" onclick="switchMode('parser')" class="flex-1 py-2 text-xs sm:text-sm font-semibold bg-transparent text-stone-600 border border-transparent hover:text-stone-900 transition-all">
         地址 ➔ 配置解析
       </button>
     </div>
 
     <!-- ==================== 模块 1：配置 ➔ 地址生成 ==================== -->
-    <section id="panelGenerator" class="bg-white rounded-2xl shadow-sm border border-stone-200 p-4 sm:p-6 mb-6">
+    <section id="panelGenerator" class="bg-white border border-stone-200 p-4 sm:p-6 mb-6">
       <div class="flex items-center justify-between pb-4 mb-5 border-b border-stone-100">
         <h2 class="text-lg font-semibold text-stone-900">
           拓扑参数配置
         </h2>
-        <button onclick="resetGenerator()" class="text-xs px-3 py-1.5 rounded-lg border border-stone-300 text-stone-600 bg-white hover:bg-stone-50 transition">清空重置</button>
+        <button onclick="resetGenerator()" class="text-xs px-3 py-1.5 border border-stone-300 text-stone-600 bg-white hover:bg-stone-50 transition">清空重置</button>
       </div>
 
       <!-- ① 选择三大分类 -->
       <h3 class="text-sm font-semibold text-stone-700 mt-6 mb-2">① 硬件网络分类选择</h3>
-      <div class="bg-stone-50 rounded-xl p-4 border border-stone-200 mb-6">
+      <div class="bg-stone-50 p-4 border border-stone-200 mb-6">
       <div class="hardware-grid grid gap-4">
         <div>
           <label class="block text-sm font-medium text-stone-700 mb-1">1. CPU 类型</label>
-          <select id="cpuType" onchange="updateDropdowns()" class="w-full min-w-0 whitespace-nowrap text-sm rounded-lg border border-stone-300 p-2 focus:ring-2 focus:ring-sky-400 focus:outline-none bg-white">
+          <select id="cpuType" onchange="updateDropdowns()" class="w-full min-w-0 whitespace-nowrap text-sm border border-stone-300 p-2 focus:ring-2 focus:ring-sky-400 focus:outline-none bg-white">
             <option value="M580">M580 ePAC</option>
             <option value="M340">M340</option>
           </select>
@@ -1082,7 +172,7 @@ SOFTWARE.
 
         <div>
           <label class="block text-sm font-medium text-stone-700 mb-1">2. 位置 - 接口</label>
-          <select id="interfaceLoc" onchange="updateDropdowns()" class="w-full min-w-0 whitespace-nowrap text-sm rounded-lg border border-stone-300 p-2 focus:ring-2 focus:ring-sky-400 focus:outline-none bg-white">
+          <select id="interfaceLoc" onchange="updateDropdowns()" class="w-full min-w-0 whitespace-nowrap text-sm border border-stone-300 p-2 focus:ring-2 focus:ring-sky-400 focus:outline-none bg-white">
             <option value="cpu_eth">本地机架 - CPU网口</option>
             <option value="cpu_serial">本地机架 - CPU串口</option>
             <option value="cpu_can">本地机架 - CPU 的 CAN 口</option>
@@ -1094,7 +184,7 @@ SOFTWARE.
 
         <div>
           <label class="block text-sm font-medium text-stone-700 mb-1">3. 通讯对象</label>
-          <select id="commTarget" onchange="updateDropdowns()" class="w-full min-w-0 whitespace-nowrap text-sm rounded-lg border border-stone-300 p-2 focus:ring-2 focus:ring-sky-400 focus:outline-none bg-white">
+          <select id="commTarget" onchange="updateDropdowns()" class="w-full min-w-0 whitespace-nowrap text-sm border border-stone-300 p-2 focus:ring-2 focus:ring-sky-400 focus:outline-none bg-white">
             <option value="modbus_tcp">网口设备（Modbus-TCP）</option>
             <option value="eip">网口设备（Ethernet/IP）</option>
             <option value="modbus_rtu">串口设备（Modbus-RTU）</option>
@@ -1106,11 +196,11 @@ SOFTWARE.
 
       <!-- ② 参数输入 -->
       <h3 class="text-sm font-semibold text-stone-700 mt-6 mb-2">② 节点地址参数录入</h3>
-      <div class="bg-stone-50 rounded-xl p-4 border border-stone-200 mb-6">
+      <div class="bg-stone-50 p-4 border border-stone-200 mb-6">
         <!-- 模块所在机架位置：可选范围由 ① 的"位置 - 接口"决定 -->
         <div class="rack-position mb-4">
           <label class="block text-sm font-medium text-stone-700 mb-1">模块所在机架位置</label>
-          <select id="rackPos" onchange="onRackPosChange()" class="w-full min-w-0 whitespace-nowrap text-sm rounded-lg border border-stone-300 p-2 focus:ring-2 focus:ring-sky-400 focus:outline-none bg-white">
+          <select id="rackPos" onchange="onRackPosChange()" class="w-full min-w-0 whitespace-nowrap text-sm border border-stone-300 p-2 focus:ring-2 focus:ring-sky-400 focus:outline-none bg-white">
             <option value="local_main">本地主机架（CPU所在机架）</option>
             <option value="local_ext">本地扩展机架（CPU机架通过XBE扩展）</option>
             <option value="remote_main">远程主机架（CRA所在机架）</option>
@@ -1123,12 +213,12 @@ SOFTWARE.
       </div>
 
       <!-- 寻址矢量示意图与图例（位于 ①② 之后） -->
-      <div id="genSchematicArea" class="mb-6 p-4 sm:p-6 rounded-xl bg-stone-50 border border-stone-200">
+      <div id="genSchematicArea" class="mb-6 p-4 sm:p-6 bg-stone-50 border border-stone-200">
         <div class="text-xs text-stone-500 mb-3 font-medium border-b border-stone-200 pb-2">
           硬件拓扑与寻址参数图解参考
         </div>
         <div class="flex flex-col gap-6">
-          <div id="genSchematicContent" class="w-full overflow-x-auto bg-white rounded shadow-sm border border-stone-200">
+          <div id="genSchematicContent" class="w-full overflow-x-auto bg-white border border-stone-200">
             <!-- SVG 占位符 -->
           </div>
           <div class="w-full">
@@ -1154,13 +244,13 @@ SOFTWARE.
       <!-- ③ 功能块及地址代码（实时自动生成） -->
       <div id="genResultArea">
         <h3 class="text-sm font-semibold text-stone-700 mt-6 mb-2">③ 功能块及地址代码</h3>
-        <div class="p-4 sm:p-6 bg-white rounded-xl border border-stone-200 space-y-5">
+        <div class="p-4 sm:p-6 bg-white border border-stone-200 space-y-5">
           <!-- 地址字符串 -->
           <div>
             <label class="block text-sm font-medium text-stone-700 mb-1 whitespace-nowrap">地址字符串输入内容</label>
             <div class="relative max-w-[32rem]">
-              <input type="text" id="rawStringOut" readonly class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2 pr-11 text-sm font-bold text-stone-800 mono focus:outline-none">
-              <button onclick="copyToClipboard('rawStringOut', this)" title="复制" class="absolute right-1 top-1/2 -translate-y-1/2 p-1.5 bg-sky-500 hover:bg-sky-600 text-white rounded-md transition shadow-sm flex items-center justify-center"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg></button>
+              <input type="text" id="rawStringOut" readonly class="w-full bg-stone-50 border border-stone-300 p-2 pr-11 text-sm font-bold text-stone-800 mono focus:outline-none">
+              <button onclick="copyToClipboard('rawStringOut', this)" title="复制" class="absolute right-1 top-1/2 -translate-y-1/2 p-1.5 bg-sky-500 hover:bg-sky-600 text-white transition flex items-center justify-center"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg></button>
             </div>
           </div>
           <!-- 功能块选择与参数填空：第一行 读/写寄存器类型（合并读/写与寄存器类型，只列合法组合）+ 功能码 -->
@@ -1168,7 +258,7 @@ SOFTWARE.
             <div class="flex-1 min-w-[14rem] max-w-[24rem]" id="wrapObj">
               <label class="block text-sm font-medium text-stone-700 mb-1">读/写寄存器类型 (OBJ)</label>
               <p class="text-xs leading-4 text-stone-400 mb-1 whitespace-nowrap">变量类型 - 寄存器区域</p>
-              <select id="f_orw" onchange="onOrwChange()" class="w-full min-w-0 text-sm rounded-lg border border-stone-300 p-2 mono focus:ring-2 focus:ring-sky-400 focus:outline-none bg-white">
+              <select id="f_orw" onchange="onOrwChange()" class="w-full min-w-0 text-sm border border-stone-300 p-2 mono focus:ring-2 focus:ring-sky-400 focus:outline-none bg-white">
                 <option value="%M:read">读线圈 (%M-0X)</option>
                 <option value="%M:write">写线圈 (%M-0X)</option>
                 <option value="%I:read">读离散输入 (%I-1X)</option>
@@ -1183,7 +273,7 @@ SOFTWARE.
             <div class="flex-1 min-w-[12rem] max-w-[24rem]" id="wrapFc">
               <label class="block text-sm font-medium text-stone-700 mb-1">功能码 (FC)</label>
               <p class="text-xs leading-4 text-stone-400 mb-1 whitespace-nowrap">十进制（十六进制）- 功能码含义</p>
-              <input type="text" id="f_fc" readonly value="03 (0x03) - 读保持寄存器" class="w-full text-sm rounded-lg border border-stone-300 p-2 mono bg-stone-50 text-stone-600 focus:outline-none">
+              <input type="text" id="f_fc" readonly value="03 (0x03) - 读保持寄存器" class="w-full text-sm border border-stone-300 p-2 mono bg-stone-50 text-stone-600 focus:outline-none">
             </div>
           </div>
           <!-- 第二行：功能块选择 -->
@@ -1191,7 +281,7 @@ SOFTWARE.
             <div class="flex-1 min-w-[11rem] max-w-[24rem]">
               <label class="block text-sm font-medium text-stone-700 mb-1">功能块选择</label>
               <p class="text-xs leading-4 text-stone-400 mb-1 whitespace-nowrap" id="fbHint">Modbus 读写变量（%M / %MW 等）</p>
-              <select id="f_fb" onchange="onFbChange()" class="w-full min-w-0 whitespace-nowrap text-sm rounded-lg border border-stone-300 p-2 focus:ring-2 focus:ring-sky-400 focus:outline-none bg-white">
+              <select id="f_fb" onchange="onFbChange()" class="w-full min-w-0 whitespace-nowrap text-sm border border-stone-300 p-2 focus:ring-2 focus:ring-sky-400 focus:outline-none bg-white">
                 <option value="READ_VAR">READ_VAR（读变量）</option>
                 <option value="WRITE_VAR">WRITE_VAR（写变量）</option>
                 <option value="DATA_EXCH">DATA_EXCH（数据交换）</option>
@@ -1203,29 +293,29 @@ SOFTWARE.
             <div class="flex-1 min-w-[6.5rem]" id="wrapNum">
               <label class="block text-sm font-medium text-stone-700 mb-1">起始地址 (NUM)</label>
               <p class="text-xs leading-4 text-stone-400 mb-1 whitespace-nowrap">读写起始地址（0~65535，不带区域编号）</p>
-              <input type="number" id="f_num" value="0" min="0" max="65535" oninput="updateFbUI()" class="w-full text-sm rounded-lg border border-stone-300 p-2 mono focus:ring-2 focus:ring-sky-400 focus:outline-none bg-white">
+              <input type="number" id="f_num" value="0" min="0" max="65535" oninput="updateFbUI()" class="w-full text-sm border border-stone-300 p-2 mono focus:ring-2 focus:ring-sky-400 focus:outline-none bg-white">
               <p id="numMsg" class="hidden mt-1 text-xs text-red-500 whitespace-nowrap">⚠ 起始地址不能为空，范围 0~65535</p>
             </div>
             <div class="flex-1 min-w-[6.5rem]" id="wrapNb">
               <label class="block text-sm font-medium text-stone-700 mb-1">数量 (NB)</label>
               <p class="text-xs leading-4 text-stone-400 mb-1 whitespace-nowrap">连续读写个数</p>
-              <input type="number" id="f_nb" value="10" min="1" max="125" oninput="updateFbUI()" class="w-full text-sm rounded-lg border border-stone-300 p-2 mono focus:ring-2 focus:ring-sky-400 focus:outline-none bg-white">
+              <input type="number" id="f_nb" value="10" min="1" max="125" oninput="updateFbUI()" class="w-full text-sm border border-stone-300 p-2 mono focus:ring-2 focus:ring-sky-400 focus:outline-none bg-white">
               <p id="nbMsg" class="hidden mt-1 text-xs text-red-500 whitespace-nowrap"></p>
             </div>
             <div class="flex-1 min-w-[10rem] hidden" id="wrapEmis">
               <label class="block text-sm font-medium text-stone-700 mb-1">发送数据区 (EMIS)</label>
               <p class="text-xs leading-4 text-stone-400 mb-1 whitespace-nowrap">发送缓冲区变量名</p>
-              <input type="text" id="f_emis" value="SendBuf" oninput="updateFbUI()" class="w-full text-sm rounded-lg border border-stone-300 p-2 mono focus:ring-2 focus:ring-sky-400 focus:outline-none bg-white">
+              <input type="text" id="f_emis" value="SendBuf" oninput="updateFbUI()" class="w-full text-sm border border-stone-300 p-2 mono focus:ring-2 focus:ring-sky-400 focus:outline-none bg-white">
             </div>
             <div class="flex-1 min-w-[10rem]" id="wrapRecp">
               <label class="block text-sm font-medium text-stone-700 mb-1">接收数据区 (RECP)</label>
               <p class="text-xs leading-4 text-stone-400 mb-1 whitespace-nowrap">接收缓冲区变量名</p>
-              <input type="text" id="f_recp" value="RecvBuf" oninput="updateFbUI()" class="w-full text-sm rounded-lg border border-stone-300 p-2 mono focus:ring-2 focus:ring-sky-400 focus:outline-none bg-white">
+              <input type="text" id="f_recp" value="RecvBuf" oninput="updateFbUI()" class="w-full text-sm border border-stone-300 p-2 mono focus:ring-2 focus:ring-sky-400 focus:outline-none bg-white">
             </div>
             <div class="flex-1 min-w-[10rem] hidden" id="wrapGest">
               <label class="block text-sm font-medium text-stone-700 mb-1">管理表 (GEST)</label>
               <p class="text-xs leading-4 text-stone-400 mb-1 whitespace-nowrap">交换管理表 INT[0..3] 变量名</p>
-              <input type="text" id="f_gest" value="MgmtBuf" oninput="updateFbUI()" class="w-full text-sm rounded-lg border border-stone-300 p-2 mono focus:ring-2 focus:ring-sky-400 focus:outline-none bg-white">
+              <input type="text" id="f_gest" value="MgmtBuf" oninput="updateFbUI()" class="w-full text-sm border border-stone-300 p-2 mono focus:ring-2 focus:ring-sky-400 focus:outline-none bg-white">
             </div>
             <input type="hidden" id="f_action" value="1">
           </div>
@@ -1240,14 +330,14 @@ SOFTWARE.
             <label class="block text-sm font-medium text-stone-700 mb-1">程序段（ST 参考模板）</label>
             <p class="text-xs text-stone-500 mb-2">模板沿用历史规则。请在 Control Expert 中核对功能块签名、管理表与报文格式，再编译验证。</p>
             <div class="relative">
-              <textarea id="stCodeOut" readonly rows="9" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-3 pr-12 text-xs sm:text-sm text-stone-800 mono focus:outline-none leading-6"></textarea>
-              <button onclick="copyToClipboard('stCodeOut', this)" title="复制" class="absolute right-2 top-2 p-1.5 bg-sky-500 hover:bg-sky-600 text-white rounded-md transition shadow-sm flex items-center justify-center"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg></button>
+              <textarea id="stCodeOut" readonly rows="9" class="w-full bg-stone-50 border border-stone-300 p-3 pr-12 text-xs sm:text-sm text-stone-800 mono focus:outline-none leading-6"></textarea>
+              <button onclick="copyToClipboard('stCodeOut', this)" title="复制" class="absolute right-2 top-2 p-1.5 bg-sky-500 hover:bg-sky-600 text-white transition flex items-center justify-center"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg></button>
             </div>
           </div>
           <!-- 功能块引脚说明表 -->
           <div class="mt-6">
             <h4 class="text-xs font-bold text-stone-700 mb-2">功能块引脚说明表：</h4>
-            <div class="overflow-x-auto rounded-lg border border-stone-200">
+            <div class="overflow-x-auto border border-stone-200">
               <table class="w-full text-xs sm:text-sm text-left">
                 <colgroup><col style="width:18%"><col style="width:10%"><col style="width:12%"><col style="width:16%"><col style="width:44%"></colgroup>
                 <thead class="bg-stone-100 text-stone-600">
@@ -1284,30 +374,30 @@ SOFTWARE.
     </section>
 
     <!-- ==================== 模块 2：地址 ➔ 配置解析 ==================== -->
-    <section id="panelParser" class="bg-white rounded-2xl shadow-sm border border-stone-200 p-4 sm:p-6 mb-6 hidden">
+    <section id="panelParser" class="bg-white border border-stone-200 p-4 sm:p-6 mb-6 hidden">
       <div class="flex items-center justify-between pb-4 mb-5 border-b border-stone-100">
         <h2 class="text-lg font-semibold text-stone-900">逆向拆解与验证</h2>
-        <button onclick="resetParser()" class="text-xs px-3 py-1.5 rounded-lg border border-stone-300 text-stone-600 bg-white hover:bg-stone-50 transition">清空结果</button>
+        <button onclick="resetParser()" class="text-xs px-3 py-1.5 border border-stone-300 text-stone-600 bg-white hover:bg-stone-50 transition">清空结果</button>
       </div>
 
       <div class="mb-4">
         <label class="block text-sm font-medium text-stone-700 mb-2">输入需解析的指令或地址字符串：</label>
         <div class="flex flex-col sm:flex-row gap-2">
           <input type="text" id="parseInput" placeholder="例: ADDMX('0.0.3{192.168.100.31}\\0.8.1.15')" 
-                 class="flex-1 text-sm rounded-lg border border-stone-300 p-2.5 focus:ring-2 focus:ring-sky-400 focus:outline-none mono shadow-inner bg-stone-50">
-          <button onclick="executeParse()" class="px-6 py-2.5 text-sm font-semibold rounded-lg bg-sky-500 hover:bg-sky-600 text-white transition shrink-0 shadow-sm">解析拆分</button>
+                 class="flex-1 text-sm border border-stone-300 p-2.5 focus:ring-2 focus:ring-sky-400 focus:outline-none mono bg-stone-50">
+          <button onclick="executeParse()" class="px-6 py-2.5 text-sm font-semibold bg-sky-500 hover:bg-sky-600 text-white transition shrink-0">解析拆分</button>
         </div>
       </div>
 
       <!-- 解析结果区域 (默认隐藏) -->
       <div id="parseResultArea" class="mt-6 hidden">
-        <div class="p-4 rounded-xl bg-stone-50 border border-stone-200 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <span class="text-sm font-medium text-stone-700">识别指令：<span id="resFuncType" class="text-sky-600 mono font-bold ml-1 bg-white border border-stone-200 px-2 py-0.5 rounded">ADDM</span></span>
+        <div class="p-4 bg-stone-50 border border-stone-200 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <span class="text-sm font-medium text-stone-700">识别指令：<span id="resFuncType" class="text-sky-600 mono font-bold ml-1 bg-white border border-stone-200 px-2 py-0.5">ADDM</span></span>
           <span id="resDescription" class="text-sm text-stone-600"></span>
         </div>
 
         <h3 class="text-sm font-semibold text-stone-700 mt-6 mb-2">详细参数映射表</h3>
-        <div class="overflow-x-auto rounded-lg border border-stone-200">
+        <div class="overflow-x-auto border border-stone-200">
           <table class="w-full text-sm text-left" style="table-layout: fixed; word-break: break-all;">
             <thead class="bg-stone-100 text-stone-600">
               <tr>
@@ -1320,21 +410,21 @@ SOFTWARE.
           </table>
         </div>
         
-        <div id="parseSchematicArea" class="mt-6 p-4 sm:p-6 rounded-xl bg-stone-50 border border-stone-200">
+        <div id="parseSchematicArea" class="mt-6 p-4 sm:p-6 bg-stone-50 border border-stone-200">
            <div class="text-xs text-stone-500 mb-3 font-medium">矢量图例参考：</div>
-           <div id="parseSchematicContent" class="w-full overflow-x-auto bg-white rounded shadow-sm border border-stone-200"></div>
+           <div id="parseSchematicContent" class="w-full overflow-x-auto bg-white border border-stone-200"></div>
         </div>
       </div>
     </section>
 
     <!-- 注意事项区 -->
-    <div class="p-4 sm:p-5 rounded-xl bg-sky-50 border border-sky-200">
+    <div class="p-4 sm:p-5 bg-sky-50 border border-sky-200">
       <div class="font-semibold text-stone-800 text-sm mb-2">
-        <span class="bg-yellow-200/70 rounded px-1 inline-block">要点提示</span> 工业寻址约束
+        <span class="bg-yellow-200/70 px-1 inline-block">要点提示</span> 工业寻址约束
       </div>
       <ul class="list-disc list-inside space-y-1 text-stone-600 text-xs sm:text-sm">
-        <li>M580 CPU 本体以太网端口固定为 <span class="mono bg-white px-1 rounded border border-stone-200">0.0.3</span>，而其子站模块地址不受此限。</li>
-        <li>在 ST 语言调用中，ADDMX 的远程跨站转义符使用双反斜杠 <span class="mono bg-white px-1 rounded border border-stone-200">\\</span> 分隔主站侧与子站侧路由。</li>
+        <li>M580 CPU 本体以太网端口固定为 <span class="mono bg-white px-1 border border-stone-200">0.0.3</span>，而其子站模块地址不受此限。</li>
+        <li>在 ST 语言调用中，ADDMX 的远程跨站转义符使用双反斜杠 <span class="mono bg-white px-1 border border-stone-200">\\</span> 分隔主站侧与子站侧路由。</li>
         <li>数据/地址输入时，请确保切换至半角英文状态输入括号与大括号。</li>
       </ul>
     </div>
@@ -1347,8 +437,8 @@ SOFTWARE.
   <!-- SVG 模板 -->
   <script>
     // 定义 CSS class 常量，匹配 Style Guide[cite: 1]
-    const clsInput = "w-full text-sm rounded-lg border border-stone-300 p-2 focus:ring-2 focus:ring-sky-400 focus:outline-none bg-white mono text-stone-800";
-    const clsReadonly = "w-full text-sm rounded-lg border border-stone-200 p-2 bg-stone-100 text-stone-500 cursor-not-allowed mono focus:outline-none";
+    const clsInput = "w-full text-sm border border-stone-300 p-2 focus:ring-2 focus:ring-sky-400 focus:outline-none bg-white mono text-stone-800";
+    const clsReadonly = "w-full text-sm border border-stone-200 p-2 bg-stone-100 text-stone-500 cursor-not-allowed mono focus:outline-none";
     const clsLabel = "block text-sm font-medium text-stone-700 mb-1";
 
     // User input can appear in the function-block preview. Render it as text.
@@ -1362,8 +452,8 @@ SOFTWARE.
       const tGenBtn = document.getElementById('tabGenBtn');
       const tParseBtn = document.getElementById('tabParseBtn');
       
-      const activeClass = "flex-1 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-sky-500 text-white shadow-sm transition-all border border-sky-500";
-      const inactiveClass = "flex-1 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-transparent text-stone-600 border border-transparent hover:text-stone-900 transition-all";
+      const activeClass = "flex-1 py-2 text-xs sm:text-sm font-semibold bg-sky-500 text-white transition-all border border-sky-500";
+      const inactiveClass = "flex-1 py-2 text-xs sm:text-sm font-semibold bg-transparent text-stone-600 border border-transparent hover:text-stone-900 transition-all";
 
       tGenBtn.setAttribute('aria-pressed', String(mode === 'generator'));
       tParseBtn.setAttribute('aria-pressed', String(mode === 'parser'));
@@ -1758,7 +848,7 @@ SOFTWARE.
           <label class="block text-xs font-medium text-stone-500 mb-1 whitespace-nowrap">${titles[key]}</label>
           <input type="number" id="f_${key}" value="${val}" min="${min}" max="${max}" ${isFixed ? 'disabled' : ''}
             oninput="clampNum(this, ${min}, ${max})"
-            class="w-full text-center text-sm rounded-lg border p-2 mono focus:ring-2 focus:ring-sky-400 focus:outline-none ${isFixed ? 'border-stone-200 bg-stone-100 text-stone-400 cursor-not-allowed' : 'border-stone-300 bg-white'}">
+            class="w-full text-center text-sm border p-2 mono focus:ring-2 focus:ring-sky-400 focus:outline-none ${isFixed ? 'border-stone-200 bg-stone-100 text-stone-400 cursor-not-allowed' : 'border-stone-300 bg-white'}">
         </div>`;
       };
       return `<div class="flex-none w-[15rem]">
@@ -1785,7 +875,7 @@ SOFTWARE.
           <label class="block text-xs font-medium text-stone-500 mb-1 whitespace-nowrap">${titles[key]}</label>
           <input type="number" id="f_${key}" value="${defs[key]}" min="${min}" max="${max}" ${isFixed ? 'disabled' : ''}
             oninput="clampNum(this, ${min}, ${max})"
-            class="w-full text-center text-sm rounded-lg border p-2 mono focus:ring-2 focus:ring-sky-400 focus:outline-none ${isFixed ? 'border-stone-200 bg-stone-100 text-stone-400 cursor-not-allowed' : 'border-stone-300 bg-white'}">
+            class="w-full text-center text-sm border p-2 mono focus:ring-2 focus:ring-sky-400 focus:outline-none ${isFixed ? 'border-stone-200 bg-stone-100 text-stone-400 cursor-not-allowed' : 'border-stone-300 bg-white'}">
         </div>`;
       };
       const hint = r1Fixed ? '主机架：r1 恒为 0' : '扩展机架：r1 = 1 必填';
@@ -2116,7 +1206,7 @@ SOFTWARE.
       document.getElementById('fbGraphic').innerHTML =
         `<div class="flex items-start justify-center">
           <div class="flex flex-col pt-4 pr-3.5">${titleSpacer}${leftCol}</div>
-          <div class="plc-block rounded p-4 shadow-sm border-stone-300 min-w-[9rem]">
+          <div class="plc-block p-4 border-stone-300 min-w-[9rem]">
             <div class="text-center font-bold text-sm text-stone-900 pb-2 border-b border-stone-300 mono">${fb}</div>
             ${pinRows}
           </div>
