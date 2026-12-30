@@ -36,6 +36,7 @@ Add separate regression cases for changes to function codes, TYP, GEST, RECP, or
 npm run build:css
 npm run check
 npm test
+npm run build:site
 git diff --check
 ```
 

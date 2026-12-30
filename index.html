@@ -1739,7 +1739,7 @@ SOFTWARE.
         return { fixed:{r:0,c:0}, def:{m:1}, hint:'主机架：r 恒为 0；c 恒为 0' };
       }
       if (loc === 'rack_serial') {
-        if (rackPos === 'local_ext') return { fixed:{c:0}, def:{r:1,m:2}, rRange:[1, extMax], hint:`扩展机架：r = 1-${extMax} 必填；c 对应 Port 1/2` };
+        if (rackPos === 'local_ext') return { fixed:{c:0}, def:{r:1,m:2}, rRange:[1, extMax], hint:`扩展机架：r = 1-${extMax} 必填；c 锁定为 0` };
         return { fixed:{r:0}, def:{m:2,c:0}, hint:'主机架：r 恒为 0；c 对应 Port 1/2' };
       }
       return { fixed:{r:0,m:0,c:3}, def:{}, hint:'固定值：主站侧端口恒为 0.0.3' }; // rio_serial
