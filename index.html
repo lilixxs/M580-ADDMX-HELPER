@@ -1479,23 +1479,27 @@ SOFTWARE.
 
       const port = (x, y, used) =>
         `<rect x="${x}" y="${y}" width="16" height="16" fill="${used ? BLUE : '#ffffff'}" stroke="${used ? BLUE : DARK}" stroke-width="1.5"/>`;
+      const nomPorts = [96, 118], triPorts = [88, 110, 132];
+      const drawPortGroup = (x, ry, yOffsets, activeIndex = -1) =>
+        yOffsets.map((dy, i) => port(x, ry + dy, i === activeIndex)).join('');
       const txt = (x, y, s, cls = 'svg-txt', extra = '') =>
         `<text x="${x}" y="${y}" class="${cls}" ${extra}>${s}</text>`;
       const anno = (x, y, s, color = RED, anchor = 'start') =>
         `<text x="${x}" y="${y}" class="svg-anno" font-size="11" style="fill:${color}" text-anchor="${anchor}">${s}</text>`;
+      const slotAnno = (x, ry, prefix, slot) =>
+        anno(x, ry - 26, '槽位', RED) + anno(x, ry - 12, `${prefix} = ${slot}`, RED);
+      const drawCps = (rx, ry) =>
+        `<rect x="${rx}" y="${ry}" width="${cpsW}" height="${rackH}" fill="#ffffff" stroke="${DARK}" stroke-width="1.5"/>`
+        + `<text x="${rx + cpsW / 2}" y="${ry + 38}" class="svg-txt-bold" text-anchor="middle">CPS</text>`;
 
       // 机架：CPS 列（无编号）+ 8 个编号槽位，槽位号从 CPU 占用的第一个槽位起算 0
       const rack = (ry, rx = rackX) => {
         const sx = i => rx + cpsW + i * slotW;
         let s = `<rect x="${rx}" y="${ry}" width="${rackW}" height="${rackH}" class="svg-box"/>`;
         s += `<line x1="${rx + cpsW}" y1="${ry}" x2="${rx + cpsW}" y2="${ry + rackH}" class="svg-box"/>`;
-        for (let i = 0; i <= slots; i++) {
+        for (let i = 1; i <= slots; i++) {
           const x = sx(i);
-          if (i > 0) s += `<line x1="${x}" y1="${ry}" x2="${x}" y2="${ry + rackH}" class="svg-box"/>`;
-          if (i < slots) {
-            s += `<rect x="${x}" y="${ry}" width="16" height="13" class="svg-lbl-box"/>`;
-            s += txt(x + 5, ry + 10, String(i), 'svg-txt', 'font-size="9"');
-          }
+          s += `<line x1="${x}" y1="${ry}" x2="${x}" y2="${ry + rackH}" class="svg-box"/>`;
         }
         return s;
       };
@@ -1532,8 +1536,7 @@ SOFTWARE.
       svg += anno(10, y1 + 56, 'CPU机架', RED);
       svg += anno(10, y1 + 72, 'r = 0', RED);
       // CPS：最左侧，不占槽位编号
-      svg += `<rect x="${rackX}" y="${y1}" width="${cpsW}" height="${rackH}" fill="#ffffff" stroke="${DARK}" stroke-width="1.5"/>`
-           + `<text x="${rackX + cpsW / 2}" y="${y1 + 38}" class="svg-txt-bold" text-anchor="middle">CPS</text>`;
+      svg += drawCps(rackX, y1);
       const cpuSpan = is580 ? 2 : 1;           // M580 占槽位 0-1，M340 占槽位 0
       const cpuX = slotX(0), cpuW = cpuSpan * slotW;
       svg += mod(cpuX, y1, 'CPU', cpuSpan, useCpuMod);
@@ -1563,37 +1566,28 @@ SOFTWARE.
       svg += slotLabels(y1);
 
       // m 标注：每个模块所在槽位上方，两行显示（槽位 / m = X），左对齐模块边框最左侧
-      const mAnno = (x, v) => anno(x, y1 - 26, '槽位', RED) + anno(x, y1 - 12, `m = ${v}`, RED);
-      svg += mAnno(cpuX, 0);
-      svg += mAnno(nomX, 3);
-      svg += mAnno(nocX, 5);
+      svg += slotAnno(cpuX, y1, 'm', 0) + slotAnno(nomX, y1, 'm', 3) + slotAnno(nocX, y1, 'm', 5);
 
       // CPU 三个口：不区分 E/S/C 标识，使用中的接口统一为从上到下第 2 个
-      const cpuPX = cpuX + cpuW - 24;
-      const ethY = y1 + 92, serY = y1 + 112, canY = y1 + 132;
-      svg += port(cpuPX, ethY, false);
-      svg += port(cpuPX, serY, useCpuMod);
-      svg += port(cpuPX, canY, false);
+      const cpuPX = cpuX + cpuW - 24, serY = y1 + 112;
+      svg += drawPortGroup(cpuPX, y1, [92, 112, 132], useCpuMod ? 1 : -1);
 
       // NOM 两个口 / NOC 三个口（使用中的接口统一为从上到下第 2 个）
-      svg += port(nomX + 12, y1 + 96, false) + port(nomX + 12, y1 + 118, useNom);
-      svg += port(nocX + 12, y1 + 88, false) + port(nocX + 12, y1 + 110, useNoc) + port(nocX + 12, y1 + 132, false);
+      svg += drawPortGroup(nomX + 12, y1, nomPorts, useNom ? 1 : -1);
+      svg += drawPortGroup(nocX + 12, y1, triPorts, useNoc ? 1 : -1);
 
       // ---- 本地扩展机架（非 rio 场景常显；仅选择"本地扩展机架"时 XBE 模块与链路激活）----
       if (!isRio) {
         const extOn = isLocalExt;
         const ex = exL;
-        svg += rack(y1, ex);
-        svg += `<rect x="${ex}" y="${y1}" width="${cpsW}" height="${rackH}" fill="#ffffff" stroke="${DARK}" stroke-width="1.5"/>`
-             + `<text x="${ex + cpsW / 2}" y="${y1 + 38}" class="svg-txt-bold" text-anchor="middle">CPS</text>`;
+        svg += rack(y1, ex) + drawCps(ex, y1);
         // 扩展机架上的 NOM（槽 3）/ NOC（槽 5）模块，含接口与槽位标注
         svg += mod(exNomX, y1, 'NOM', 1, useNomExt);
         svg += mod(exNocX, y1, 'NOC', 1, useNocExt);
         svg += slotLabels(y1, ex);
-        svg += anno(exNomX, y1 - 26, '槽位', RED) + anno(exNomX, y1 - 12, 'm = 3', RED);
-        svg += anno(exNocX, y1 - 26, '槽位', RED) + anno(exNocX, y1 - 12, 'm = 5', RED);
-        svg += port(exNomX + 12, y1 + 96, false) + port(exNomX + 12, y1 + 118, useNomExt);
-        svg += port(exNocX + 12, y1 + 88, false) + port(exNocX + 12, y1 + 110, useNocExt) + port(exNocX + 12, y1 + 132, false);
+        svg += slotAnno(exNomX, y1, 'm', 3) + slotAnno(exNocX, y1, 'm', 5);
+        svg += drawPortGroup(exNomX + 12, y1, nomPorts, useNomExt ? 1 : -1);
+        svg += drawPortGroup(exNocX + 12, y1, triPorts, useNocExt ? 1 : -1);
         svg += xbe(rackX, y1, extOn) + xbe(ex, y1, extOn) + xbeLink(rackX, ex, y1, extOn);
         svg += anno(ex - 110, y1 + 56, '扩展机架 1,2...', RED);
         svg += anno(ex - 110, y1 + 72, 'r = 1,2...', RED);
@@ -1604,32 +1598,27 @@ SOFTWARE.
       svg += rack(y2, rackX2);
       svg += anno(6, y2 + 56, '远程IO机架', RED);
       svg += anno(6, y2 + 72, 'r1 = 0', RED);
-      svg += `<rect x="${rackX2}" y="${y2}" width="${cpsW}" height="${rackH}" fill="#ffffff" stroke="${DARK}" stroke-width="1.5"/>`
-           + `<text x="${rackX2 + cpsW / 2}" y="${y2 + 38}" class="svg-txt-bold" text-anchor="middle">CPS</text>`;
+      svg += drawCps(rackX2, y2);
       svg += mod(craX, y2, 'CRA', 1, isRio);          // CRA 在槽位 0
       svg += mod(rnomX, y2, 'NOM', 1, !isRemoteExt);  // 远程 NOM 在槽位 3（选择远程扩展机架时不激活）
       svg += slotLabels(y2, rackX2);
 
       // s1 标注：远程机架模块槽位上方，两行显示，左对齐模块边框最左侧
-      const s1Anno = (x, v) => anno(x, y2 - 26, '槽位', RED) + anno(x, y2 - 12, `s1 = ${v}`, RED);
-      svg += s1Anno(craX, 0);
-      svg += s1Anno(rnomX, 3);
+      svg += slotAnno(craX, y2, 's1', 0) + slotAnno(rnomX, y2, 's1', 3);
 
       // CRA 三个口 / 远程 NOM 两个口（使用中的接口统一为从上到下第 2 个）
-      svg += port(craX + 12, y2 + 88, false) + port(craX + 12, y2 + 110, true) + port(craX + 12, y2 + 132, false);
-      svg += port(rnomX + 12, y2 + 96, false) + port(rnomX + 12, y2 + 118, !isRemoteExt);
+      svg += drawPortGroup(craX + 12, y2, triPorts, 1);
+      svg += drawPortGroup(rnomX + 12, y2, nomPorts, !isRemoteExt ? 1 : -1);
 
       // ---- 远程扩展机架（仅选择"远程扩展机架"时 XBE 模块与链路激活）----
       const extOn2 = isRemoteExt;
       const ex2 = exR;
-      svg += rack(y2, ex2);
-      svg += `<rect x="${ex2}" y="${y2}" width="${cpsW}" height="${rackH}" fill="#ffffff" stroke="${DARK}" stroke-width="1.5"/>`
-           + `<text x="${ex2 + cpsW / 2}" y="${y2 + 38}" class="svg-txt-bold" text-anchor="middle">CPS</text>`;
+      svg += rack(y2, ex2) + drawCps(ex2, y2);
       // 远程扩展机架上的 NOM（槽 3）模块，含接口与槽位标注
       svg += mod(exRnomX, y2, 'NOM', 1, useRnomExt);
       svg += slotLabels(y2, ex2);
-      svg += anno(exRnomX, y2 - 26, '槽位', RED) + anno(exRnomX, y2 - 12, 's1 = 3', RED);
-      svg += port(exRnomX + 12, y2 + 96, false) + port(exRnomX + 12, y2 + 118, useRnomExt);
+      svg += slotAnno(exRnomX, y2, 's1', 3);
+      svg += drawPortGroup(exRnomX + 12, y2, nomPorts, useRnomExt ? 1 : -1);
       svg += xbe(rackX2, y2, extOn2) + xbe(ex2, y2, extOn2) + xbeLink(rackX2, ex2, y2, extOn2);
       svg += anno(ex2 - 110, y2 + 56, '扩展机架 1,2...', RED);
       svg += anno(ex2 - 110, y2 + 72, 'r1 = 1,2...', RED);
